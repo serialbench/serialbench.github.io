@@ -64,6 +64,8 @@ export const CHANNELS: Record<string, string> = {
   'yeptris-json-plan': '#56c4d0',
   'leptris-plan': '#5fd4e8',
   'yeptris-tape': '#4ee0c0',
+  ciborium: '#b0a8d4',
+  cbor: '#e8d48a',
   'teptris-plan': '#ce9178',
   // native-ecosystem competitors (2026-10 wave)
   msgspec: '#e06aa8',
