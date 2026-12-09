@@ -1,14 +1,15 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: Serialbench now publishes a NewsML-G2 news feed
 date: "2026-12-09"
-description: Serialbench has added a dated blog section and emits a static NewsML-G2 feed at /news-data/newsml.xml for ingestion by the Ribose network hub.
 authors:
   - Serialbench
+
+title: "Serialbench: serialization formats, measured"
+description: "XML, JSON, YAML, TOML — Ruby serialization libraries benchmarked on one suite, with append-only published results."
 ---
 
-Serialbench now includes a dated blog section under `/blog/` to publish updates alongside its serialization benchmark results.
+Every serialization library claims to be fast. Serialbench exists so the claim comes with numbers: one benchmark suite measuring Ruby serialization libraries across XML, JSON, YAML, and TOML, with append-only published results.
 
-As part of this change, the site build emits a static NewsML-G2 feed at `/news-data/newsml.xml`, together with per-article packages under `/news-data/articles/`. The feed is generated from these dated Markdown posts using the `newsmlg2` package.
+Because results are append-only, every published number remains reproducible and comparable across suite versions — no silent benchmark churn, no retroactively faster baselines.
 
-The Ribose network hub (`www.ribose.com`) ingests `/news-data/newsml.xml` at build time, allowing articles published here to be syndicated with attribution and canonical links pointing back to `https://www.serialbench.org`.
+The suite and the result data are developed in the open under the [serialbench organization](https://github.com/serialbench); this site publishes the running scoreboard.
