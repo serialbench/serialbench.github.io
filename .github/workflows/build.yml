@@ -35,7 +35,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm test
 
       # Generate sample data as a development fallback when no real
       # benchmark data exists in the data repo yet
@@ -46,6 +45,8 @@ jobs:
 
       - name: Verify NewsML-G2 feed
         run: test -f dist/news-data/newsml.xml
+
+      - run: npm test
 
       - uses: actions/configure-pages@v4
 
