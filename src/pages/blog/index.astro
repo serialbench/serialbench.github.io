@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { BASE } from '../../config';
+
+interface PostFrontmatter {
+  title: string;
+  date?: string | Date;
+  description?: string;
+  authors?: string[];
+  draft?: boolean;
+}
+
+interface PostModule {
+  frontmatter: PostFrontmatter;
+  url?: string;
+}
+
+const modules = import.meta.glob<PostModule>('./*.md', { eager: true });
+const DATED_RE = /\/(\d{4}-\d{2}-\d{2})-[^/]+\.md$/;
+
+const posts = Object.entries(modules)
+  .filter(([path, mod]) => DATED_RE.test(path) && !mod.frontmatter.draft)
+  .map(([path, mod]) => {
+    const filename = path.split('/').pop() ?? '';
+    const slug = filename.replace(/\.md$/, '');
+    const dateFromName = filename.slice(0, 10);
+    const fmDate =
+      mod.frontmatter.date instanceof Date
+        ? mod.frontmatter.date.toISOString().slice(0, 10)
+        : mod.frontmatter.date
+          ? String(mod.frontmatter.date).slice(0, 10)
+          : dateFromName;
+
+    return {
+      slug,
+      href: mod.url ?? `${BASE}blog/${slug}/`,
+      title: mod.frontmatter.title,
+      date: fmDate || dateFromName,
+      description: mod.frontmatter.description ?? '',
+    };
+  })
+  .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+---
+
+<Layout title="Blog — Serialbench" description="News and updates from Serialbench.">
+  <section class="mb-10">
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-3">Dispatches</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Blog</h1>
+    <p class="mt-3 text-inkdim max-w-2xl leading-relaxed">
+      Updates on Serialbench, benchmark methodology, and site publishing.
+    </p>
+  </section>
+
+  <div class="grid gap-4 max-w-3xl">
+    {
+      posts.map((post) => (
+        <article class="border border-line bg-panel p-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-2">
+            {post.date}
+          </p>
+          <h2 class="text-xl font-semibold tracking-tight">
+            <a href={post.href} class="hover:text-phosphor transition-colors">
+              {post.title}
+            </a>
+          </h2>
+          {post.description && (
+            <p class="mt-2 text-sm text-inkdim leading-relaxed">{post.description}</p>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</Layout>

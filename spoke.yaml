@@ -1,0 +1,5 @@
+id: serialbench
+name: Serialbench
+base: https://serialbench.github.io
+contentDir: src/pages/blog
+outDir: dist/news-data

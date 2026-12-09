@@ -1,0 +1,56 @@
+---
+import Layout from './Layout.astro';
+import { BASE } from '../config';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    date?: string | Date;
+    description?: string;
+    authors?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const dateStr =
+  frontmatter.date instanceof Date
+    ? frontmatter.date.toISOString().slice(0, 10)
+    : frontmatter.date
+      ? String(frontmatter.date).slice(0, 10)
+      : '';
+const authors = Array.isArray(frontmatter.authors) ? frontmatter.authors.join(', ') : '';
+---
+
+<Layout title={`${frontmatter.title} — Serialbench`} description={frontmatter.description}>
+  <article class="max-w-3xl">
+    <div class="mb-8">
+      <a
+        href={`${BASE}blog/`}
+        class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-inkmute hover:text-phosphor transition-colors mb-4"
+      >
+        &larr; All posts
+      </a>
+      {
+        (dateStr || authors) && (
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-3">
+            {dateStr}
+            {dateStr && authors ? ' · ' : ''}
+            {authors}
+          </p>
+        )
+      }
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">{frontmatter.title}</h1>
+      {
+        frontmatter.description && (
+          <p class="mt-3 text-inkdim leading-relaxed">{frontmatter.description}</p>
+        )
+      }
+    </div>
+
+    <div
+      class="border-t border-line pt-6 space-y-4 text-inkdim leading-relaxed [&_h2]:text-ink [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_a]:text-phosphor [&_a:hover]:underline [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1"
+    >
+      <slot />
+    </div>
+  </article>
+</Layout>
