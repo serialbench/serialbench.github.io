@@ -1,5 +1,5 @@
 id: serialbench
 name: Serialbench
-base: https://serialbench.github.io
+base: https://www.serialbench.org
 contentDir: src/pages/blog
 outDir: dist/news-data

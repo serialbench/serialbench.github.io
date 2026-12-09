@@ -3,7 +3,7 @@ import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://serialbench.github.io',
+  site: 'https://www.serialbench.org',
   integrations: [vue()],
   vite: {
     plugins: [tailwindcss()],

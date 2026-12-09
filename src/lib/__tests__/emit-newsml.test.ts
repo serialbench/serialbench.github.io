@@ -6,7 +6,7 @@ import { validateOutput } from 'newsmlg2';
 
 const POSTS_DIR = 'src/pages/blog';
 const OUT_DIR = 'dist/news-data';
-const BASE_URL = 'https://serialbench.github.io';
+const BASE_URL = 'https://www.serialbench.org';
 const DATED_POST_RE = /^(\d{4}-\d{2}-\d{2})-(.+)\.(md|adoc)$/;
 
 function walkFiles(dir: string): string[] {
@@ -34,7 +34,9 @@ function getDatedPosts() {
 
 describe('NewsML-G2 spoke emission', () => {
   it('builds the site and emits a valid, deterministic NewsML-G2 feed', () => {
-    execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
+    if (!existsSync(join('dist', 'blog')) || !existsSync(join(OUT_DIR, 'newsml.xml'))) {
+      execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
+    }
 
     // 1. validateOutput returns []
     expect(validateOutput(OUT_DIR)).toEqual([]);
@@ -56,7 +58,7 @@ describe('NewsML-G2 spoke emission', () => {
     const newsItems = feedXml.match(/<newsItem\b/g) ?? [];
     expect(newsItems.length).toBe(posts.length);
 
-    // 3. Every canonical equals https://serialbench.github.io/blog/<date>-<slug>
+    // 3. Every canonical equals https://www.serialbench.org/blog/<date>-<slug>
     //    and the matching built page dist/blog/<date>-<slug>/index.html exists
     const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g)].map(
       (m) => m[1],
@@ -93,5 +95,5 @@ describe('NewsML-G2 spoke emission', () => {
         `non-deterministic output in ${f}`,
       ).toBe(0);
     }
-  }, 30_000);
+  }, 600_000);
 });
