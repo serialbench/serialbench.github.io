@@ -4,12 +4,21 @@ date: "2026-12-09"
 authors:
   - Serialbench
 
-title: "Serialbench: serialization formats, measured"
-description: "XML, JSON, YAML, TOML — Ruby serialization libraries benchmarked on one suite, with append-only published results."
+
+title: "Serialbench: measured serialization performance for Ruby"
+description: "A single benchmark suite evaluates Ruby serialization libraries across XML, JSON, YAML, and TOML, and publishes the results."
 ---
 
-Every serialization library claims to be fast. Serialbench exists so the claim comes with numbers: one benchmark suite measuring Ruby serialization libraries across XML, JSON, YAML, and TOML, with append-only published results.
+Serialization libraries are commonly introduced with performance claims.
+Serialbench exists so that the claim is accompanied by measurement: a single
+benchmark suite evaluates Ruby serialization libraries across XML, JSON, YAML,
+and TOML, and publishes the results.
 
-Because results are append-only, every published number remains reproducible and comparable across suite versions — no silent benchmark churn, no retroactively faster baselines.
+The published record is append-only.
+Results are added and never rewritten, so that a published number remains
+reproducible and comparable across suite versions, without silent benchmark
+churn or retroactively improved baselines.
 
-The suite and the result data are developed in the open under the [serialbench organization](https://github.com/serialbench); this site publishes the running scoreboard.
+Serialbench is developed in the
+open under the serialbench organization, and this site publishes the running
+scoreboard.
