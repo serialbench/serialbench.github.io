@@ -96,4 +96,28 @@ describe('NewsML-G2 spoke emission', () => {
       ).toBe(0);
     }
   }, 600_000);
+
+  it('excludes internal network-membership posts and features the product launch post', () => {
+    if (!existsSync(join('dist', 'blog')) || !existsSync(join(OUT_DIR, 'newsml.xml'))) {
+      execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
+    }
+
+    const posts = getDatedPosts();
+    expect(posts.some((p) => p.id.includes('newsml-g2-feed'))).toBe(false);
+    expect(existsSync(join('dist', 'blog', '2026-12-09-newsml-g2-feed'))).toBe(false);
+    expect(existsSync(join(OUT_DIR, 'articles', '2026-12-09-newsml-g2-feed'))).toBe(false);
+
+    const feedXml = readFileSync(join(OUT_DIR, 'newsml.xml'), 'utf8');
+    expect(feedXml).not.toContain('newsml-g2-feed');
+    expect(feedXml).toContain(
+      '<headline>Serialbench: measured serialization performance for Ruby and beyond</headline>',
+    );
+
+    const listingHtml = readFileSync(join('dist', 'blog', 'index.html'), 'utf8');
+    expect(listingHtml).not.toContain('newsml-g2-feed');
+    expect(listingHtml).toContain(
+      'Serialbench: measured serialization performance for Ruby and beyond',
+    );
+    expect(listingHtml).toContain('benchmark suite that measures serialization libraries');
+  }, 600_000);
 });
