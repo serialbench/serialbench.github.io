@@ -40,7 +40,7 @@ export async function GET(context: APIContext) {
     title: 'Serialbench',
     description:
       'Updates on Serialbench — measured serialization performance for Ruby, Python, and C across XML, JSON, YAML, and TOML.',
-    site: context.site,
+    site: context.site ?? import.meta.env.SITE,
     items: posts,
   });
 }
