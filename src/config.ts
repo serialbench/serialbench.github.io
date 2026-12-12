@@ -15,4 +15,5 @@ export const SITE = {
 export const NAV = [
   { label: 'Dashboard', href: BASE },
   { label: 'Methodology', href: `${BASE}methodology/` },
+  { label: 'Blog', href: `${BASE}blog/` },
 ];

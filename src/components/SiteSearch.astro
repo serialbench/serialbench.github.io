@@ -1,0 +1,204 @@
+---
+/**
+ * Site search over the Pagefind index that `pagefind --site dist` builds after
+ * every production build. The index loads only when a visitor opens the
+ * dialog, so no search code ships with the page.
+ */
+---
+
+<button
+  type="button"
+  class="px-2 py-1 text-inkdim hover:text-phosphor transition-colors"
+  data-search-trigger
+  aria-label="Search this site"
+  aria-haspopup="dialog"
+  title="Search this site"
+>
+  Search
+</button>
+
+<dialog
+  class="m-auto w-[min(640px,calc(100vw-2rem))] p-0 border border-line bg-panel font-sans normal-case tracking-normal text-ink backdrop:bg-black/60"
+  data-search-dialog
+  aria-label="Search this site"
+>
+  <div class="p-4">
+    <div class="flex items-center gap-3 border border-line bg-panel2 px-4 py-2 focus-within:border-phosphor">
+      <svg
+        class="shrink-0 text-inkmute"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        class="flex-1 min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-inkmute focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+        type="search"
+        data-search-input
+        placeholder="Search this site"
+        aria-label="Search this site"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button
+        type="button"
+        class="text-inkdim hover:text-phosphor transition-colors"
+        data-search-close
+        aria-label="Close search"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <p class="hidden mt-3 mb-0 text-[13px] text-inkdim" data-search-status role="status"></p>
+    <ul
+      class="mt-2 mb-0 p-0 list-none max-h-[55vh] overflow-y-auto grid gap-1"
+      data-search-results
+    ></ul>
+  </div>
+</dialog>
+
+<style>
+  /*
+    The global focus ring is unlayered, so it out-ranks any utility; without
+    this the ring lands on the input inside the field and the two boxes read
+    as a double border. The field's own border carries the focus state.
+  */
+  input:focus-visible {
+    outline: none;
+  }
+</style>
+
+<script>
+  interface PagefindHit {
+    data: () => Promise<{ url: string; excerpt: string; meta: { title: string } }>;
+  }
+
+  interface PagefindIndex {
+    options: (options: Record<string, unknown>) => Promise<void>;
+    search: (query: string) => Promise<{ results: PagefindHit[] }>;
+  }
+
+  const trigger = document.querySelector<HTMLButtonElement>('[data-search-trigger]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+  const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
+  const results = dialog?.querySelector<HTMLElement>('[data-search-results]');
+  const status = dialog?.querySelector<HTMLElement>('[data-search-status]');
+
+  let indexPromise: Promise<PagefindIndex> | undefined;
+
+  /** The index is written next to the built pages, so it is fetched lazily. */
+  function loadIndex(): Promise<PagefindIndex> {
+    indexPromise ??= import(
+      /* @vite-ignore */ `${import.meta.env.BASE_URL}pagefind/pagefind.js`
+    ) as Promise<PagefindIndex>;
+    return indexPromise;
+  }
+
+  function open(): void {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    input?.focus();
+    void loadIndex();
+  }
+
+  function close(): void {
+    dialog?.close();
+  }
+
+  function report(message: string): void {
+    if (status) {
+      status.textContent = message;
+      status.classList.toggle('hidden', message === '');
+    }
+  }
+
+  async function run(query: string): Promise<void> {
+    if (!results) return;
+    const term = query.trim();
+    if (term.length < 2) {
+      results.replaceChildren();
+      report('');
+      return;
+    }
+
+    try {
+      const pagefind = await loadIndex();
+      const { results: hits } = await pagefind.search(term);
+      results.replaceChildren(
+        ...hits.slice(0, 8).map((hit) => {
+          const item = document.createElement('li');
+          item.setAttribute('data-search-result', '');
+          const link = document.createElement('a');
+          link.className = 'block px-2 py-2 hover:bg-panel2';
+          const title = document.createElement('p');
+          title.className = 'mb-0 mt-0 text-sm font-medium text-ink';
+          title.setAttribute('data-search-result-title', '');
+          const excerpt = document.createElement('p');
+          excerpt.className =
+            'mt-1 mb-0 text-[13px] leading-relaxed text-inkdim [&_mark]:bg-transparent [&_mark]:text-ink [&_mark]:font-semibold';
+          excerpt.setAttribute('data-search-result-excerpt', '');
+          item.append(link);
+          link.append(title, excerpt);
+          void hit.data().then((data) => {
+            link.href = data.url;
+            title.textContent = data.meta.title;
+            excerpt.innerHTML = data.excerpt;
+          });
+          return item;
+        }),
+      );
+      report(hits.length === 0 ? `No results for “${term}”.` : '');
+    } catch {
+      report('Search is unavailable right now.');
+    }
+  }
+
+  let timer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => void run(input.value), 120);
+  });
+
+  trigger?.addEventListener('click', open);
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', close);
+  dialog?.addEventListener('click', (event) => {
+    // Clicks on the backdrop land on the dialog element itself.
+    if (event.target === dialog) close();
+  });
+  dialog?.addEventListener('keydown', (event) => {
+    // A search input consumes the first Escape to clear itself, so the
+    // dialog's own cancel never fires while the field holds text.
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    const typing = target?.closest('input, textarea, select, [contenteditable]');
+    if (event.key === '/' && !typing && !dialog?.open) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

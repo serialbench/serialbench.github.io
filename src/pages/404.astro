@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NAV } from '../config';
+---
+
+<Layout
+  title="Page not found — Serialbench"
+  description="The page you asked for is not part of the Serialbench site."
+>
+  <section class="mb-10" data-pagefind-ignore>
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-3">Error 404</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Nothing measured at this address</h1>
+    <p class="mt-3 text-inkdim max-w-2xl leading-relaxed">
+      The page you asked for is not here. The link may be stale, or the address may be mistyped.
+    </p>
+  </section>
+
+  <div class="grid gap-4 max-w-3xl" data-pagefind-ignore>
+    {
+      NAV.map((waypoint) => (
+        <a class="block border border-line bg-panel p-5 hover:border-phosphor transition-colors" href={waypoint.href}>
+          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">Go to</span>
+          <p class="mt-1 mb-0 text-xl font-semibold tracking-tight">{waypoint.label}</p>
+        </a>
+      ))
+    }
+  </div>
+</Layout>
