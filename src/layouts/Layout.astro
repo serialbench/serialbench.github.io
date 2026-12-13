@@ -83,6 +83,10 @@ const isActive = (href: string) =>
     <footer class="border-t border-line">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-inkmute">
         <span>{SITE.footer}</span>
+        <nav aria-label="Legal" class="flex items-center gap-4">
+          <a href={`${BASE}privacy/`} class="hover:text-phosphor transition-colors">Privacy</a>
+          <a href={`${BASE}terms/`} class="hover:text-phosphor transition-colors">Terms</a>
+        </nav>
         <span>{SITE.disclaimer}</span>
       </div>
     </footer>
