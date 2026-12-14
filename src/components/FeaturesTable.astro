@@ -1,5 +1,6 @@
 ---
 import type { Payload } from '../lib/dashboard';
+import { librarySlugs } from '../lib/dashboard';
 import { channelColor } from '../lib/channels';
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { payload } = Astro.props;
+const measured = new Set(librarySlugs(payload));
 
 const FEATURE_LABELS: Record<string, string> = {
   streaming: 'Streaming (SAX)',
@@ -67,13 +69,20 @@ function columnsFor(group: typeof libraries): string[] {
                 {group.map((lib) => (
                   <tr>
                     <td class="px-3 py-1.5 border-b border-line/50 font-mono text-[12px] whitespace-nowrap">
-                      <a
-                        class="flex items-center gap-2 hover:text-phosphor transition-colors"
-                        href={`${import.meta.env.BASE_URL}library/${lib.name}/`}
-                      >
-                        <span class="h-2 w-2 rounded-full" style={`background: ${channelColor(lib.name)}`} />
-                        {lib.name}
-                      </a>
+                      {measured.has(lib.name) ? (
+                        <a
+                          class="flex items-center gap-2 hover:text-phosphor transition-colors"
+                          href={`${import.meta.env.BASE_URL}library/${lib.name}/`}
+                        >
+                          <span class="h-2 w-2 rounded-full" style={`background: ${channelColor(lib.name)}`} />
+                          {lib.name}
+                        </a>
+                      ) : (
+                        <span class="flex items-center gap-2">
+                          <span class="h-2 w-2 rounded-full" style={`background: ${channelColor(lib.name)}`} />
+                          {lib.name}
+                        </span>
+                      )}
                     </td>
                     <td class="px-3 py-1.5 border-b border-line/50 font-mono text-[12px] text-inkmute">{lib.version}</td>
                     {cols.map((c) => (

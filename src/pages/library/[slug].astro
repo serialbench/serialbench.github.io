@@ -7,6 +7,7 @@ import {
   environmentList,
   formatIps,
   formatsForSerializer,
+  librarySlugs,
   libraryStats,
   OPERATION_LABELS,
   primaryEnvKey,
@@ -17,9 +18,9 @@ import { BASE } from '../../config';
 
 export function getStaticPaths() {
   const store = loadBenchmarks();
-const payload = store.latest;
-  return availability(payload).serializers.map((serializer) => ({
-    params: { slug: serializer },
+  const payload = store.latest;
+  return librarySlugs(payload).map((slug) => ({
+    params: { slug },
   }));
 }
 
