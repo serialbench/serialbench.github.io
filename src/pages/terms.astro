@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config';
+---
+
+<Layout
+  title="Terms of Use — Serialbench"
+  description="Terms of use and content licensing for Serialbench, an open source project of Ribose."
+>
+  <section class="mb-10">
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-3">Legal</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Terms of Use</h1>
+    <p class="mt-3 text-inkdim max-w-2xl leading-relaxed">
+      Serialbench is an open source project of
+      <a class="text-phosphor hover:underline" href="https://www.ribose.com">Ribose</a>.
+      By accessing this site, you agree to the terms below.
+    </p>
+  </section>
+
+  <div class="grid gap-6 md:grid-cols-2 max-w-4xl">
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Content license</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        Unless otherwise noted, documentation, benchmark reports, and editorial content on this site
+        are licensed under the
+        <a class="text-phosphor hover:underline" href="https://creativecommons.org/licenses/by/4.0/">
+          Creative Commons Attribution 4.0 International (CC BY 4.0)
+        </a>
+        license.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Source code</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        The Serialbench benchmark harness and website source code are available on
+        <a class="text-phosphor hover:underline" href="https://github.com/serialbench">GitHub</a>
+        under their respective open source licenses.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Benchmark disclaimer</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        Published measurements reflect specific frozen fixtures and stated runner environments.
+        Microbenchmarks indicate performance under those conditions; they are provided &ldquo;as is&rdquo;
+        without warranty of any kind.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Trademarks</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        Ribose and the Ribose logo are trademarks of
+        <a class="text-phosphor hover:underline" href="https://www.ribose.com">Ribose</a>.
+        Third-party library and runtime names belong to their respective owners.
+        Source repository: <a class="text-phosphor hover:underline" href={SITE.repoUrl}>{SITE.repoUrl.replace('https://github.com/', '')}</a>.
+      </p>
+    </section>
+  </div>
+</Layout>
