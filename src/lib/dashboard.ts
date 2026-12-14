@@ -229,6 +229,11 @@ export function availability(payload: Payload): { serializers: string[]; envKeys
   return { serializers: [...serializers].sort(), envKeys, cells };
 }
 
+/** Serializers that have non-memory benchmark results and therefore a generated /library/<slug>/ page. */
+export function librarySlugs(payload: Payload): string[] {
+  return availability(payload).serializers;
+}
+
 export function formatIps(ips: number): string {
   if (ips >= 1000) return `${(ips / 1000).toFixed(ips >= 10000 ? 0 : 1)}k`;
   if (ips >= 100) return ips.toFixed(0);
