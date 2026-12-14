@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config';
+---
+
+<Layout
+  title="Privacy Policy — Serialbench"
+  description="Privacy policy for Serialbench, an open source project of Ribose."
+>
+  <section class="mb-10">
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-phosphor mb-3">Legal</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Privacy Policy</h1>
+    <p class="mt-3 text-inkdim max-w-2xl leading-relaxed">
+      Serialbench is an open source project of
+      <a class="text-phosphor hover:underline" href="https://www.ribose.com">Ribose</a>.
+      This site is a static publication of benchmark results and documentation.
+    </p>
+  </section>
+
+  <div class="grid gap-6 md:grid-cols-2 max-w-4xl">
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Data collection</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        Serialbench does not use tracking cookies, advertising trackers, or third-party behavioral
+        analytics. We do not collect, sell, or share personal information from visitors to this site.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Local storage</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        Your browser stores a single local preference (<span class="font-mono text-[13px]">serialbench-theme</span>)
+        in <span class="font-mono text-[13px]">localStorage</span> to remember your light or dark theme selection.
+        This value never leaves your device.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Hosting &amp; logs</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        This site is hosted on GitHub Pages. GitHub may collect standard server request logs
+        (such as IP address and user agent) as described in the
+        <a class="text-phosphor hover:underline" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+          GitHub Privacy Statement
+        </a>.
+      </p>
+    </section>
+
+    <section class="border border-line bg-panel p-5">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor mb-3">Contact</h2>
+      <p class="text-sm text-inkdim leading-relaxed">
+        For privacy questions regarding Serialbench or Ribose open source properties, please open an
+        issue on <a class="text-phosphor hover:underline" href={SITE.repoUrl}>GitHub</a> or visit
+        <a class="text-phosphor hover:underline" href="https://www.ribose.com">ribose.com</a>.
+      </p>
+    </section>
+  </div>
+</Layout>
