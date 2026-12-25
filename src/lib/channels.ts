@@ -8,7 +8,7 @@ export const CHANNELS: Record<string, string> = {
   ox: '#e85d9e',
   oga: '#9b8cff',
   rexml: '#77879e',
-  'libxml-ruby': '#d97b4a',
+  libxml: '#d97b4a',
   'saxon-he': '#d4a25e',
   oj: '#6ee7a0',
   json: '#b8c4d0',
