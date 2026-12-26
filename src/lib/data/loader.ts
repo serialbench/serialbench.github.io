@@ -76,7 +76,8 @@ function loadRunsFromData(): ParsedRun[] {
 }
 
 function loadFallbackPayload(): DashboardPayload | null {
-  const sample = import.meta.glob('../data/sample.json', {
+  // glob is relative to this file: src/lib/data → src/data/sample.json
+  const sample = import.meta.glob('../../data/sample.json', {
     eager: true,
     import: 'default',
   }) as Record<string, any>;

@@ -1,0 +1,69 @@
+---
+import type { Operation, Payload } from '../lib/dashboard';
+import { OPERATION_LABELS } from '../lib/dashboard';
+import { formatRatio, sotaBoard, sotaSummary } from '../lib/sota';
+
+interface Props {
+  payload: Payload;
+}
+
+const { payload } = Astro.props;
+const rows = sotaBoard(payload);
+const summary = sotaSummary(rows);
+const sizes = ['small', 'medium', 'large'];
+---
+
+<section aria-label="SOTA board" class="mt-12">
+  <div class="mb-3">
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">SOTA board — the tris engines against the best rival</p>
+    <p class="font-mono text-[11px] text-inkmute mt-1">
+      Best tris adapter (leptris / yeptris / teptris) ÷ best rival, per environment, medianed across environments.
+      Lead in <span class="text-phosphor">{summary.lead}</span> of {summary.total} format × operation × size cells. Hover a cell for the adapters.
+    </p>
+  </div>
+
+  <div class="overflow-x-auto border border-line bg-panel">
+    <table class="w-full border-collapse">
+      <thead>
+        <tr>
+          <th class="text-left font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute font-normal px-3 py-2 border-b border-line">Format</th>
+          <th class="text-left font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute font-normal px-3 py-2 border-b border-line">Operation</th>
+          {
+            sizes.map((size) => (
+              <th class="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute font-normal px-3 py-2 border-b border-line">{size}</th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <td class="px-3 py-1.5 border-b border-line/50 font-mono text-[12px] whitespace-nowrap">{row.format}</td>
+              <td class="px-3 py-1.5 border-b border-line/50 font-mono text-[12px] whitespace-nowrap text-inkdim">
+                {OPERATION_LABELS[row.op as Operation] ?? row.op}
+              </td>
+              {sizes.map((size) => {
+                const cell = row.cells.find((c) => c.size === size);
+                return (
+                  <td class="px-3 py-1.5 border-b border-line/50 text-center font-mono text-[12px] whitespace-nowrap">
+                    {cell ? (
+                      <span
+                        class={cell.lead ? 'text-phosphor' : 'text-inkdim'}
+                        title={`${cell.tris} vs ${cell.rival} — median over ${cell.envs} env${cell.envs === 1 ? '' : 's'}`}
+                      >
+                        {formatRatio(cell.ratio)}
+                      </span>
+                    ) : (
+                      <span class="text-inkmute">—</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
