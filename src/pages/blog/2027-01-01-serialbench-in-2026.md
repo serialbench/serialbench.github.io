@@ -4,14 +4,14 @@ date: "2027-01-01"
 authors:
   - Serialbench
 title: "Serialbench in 2026: frozen fixtures, named environments, and a record that only grows"
-description: "The Serialbench team wishes the community a happy New Year. In 2026 the project launched its public site and console, grew its append-only record to 46 dated runs and 19,145 result files across 164 named environments, and closed the year with six formats, eleven measured operations and a lead board that reads 48 leading cells of 60; the boundaries the methodology states remain in force."
+description: "The Serialbench team wishes the community a happy New Year. In 2026 the project launched its public site and console, grew its append-only record to 46 dated runs and more than 19,100 result files across 164 named environments, and closed the year with six formats, eleven measured operations and a lead board that reads 48 leading cells of 60; the boundaries the methodology states remain in force."
 ---
 
 As 2026 closes and 2027 begins, the Serialbench team thanks everyone who read
 the methodology, ran a harness, reported a number that did not reproduce and
 sent an adapter, and wishes the community a happy New Year. Serialbench
 published its product post and its NewsML-G2 feed on 9 December and closed the
-year with an append-only record of 46 dated runs — 19,145 result files across
+year with an append-only record of 46 dated runs — more than 19,100 result files across
 164 named platform and runtime environments — measured by five language
 harnesses over six formats and eleven operations, rendered by a site that
 derives every number from the record at build time.
@@ -41,13 +41,14 @@ scored as zero; and a missing entry means no measurement exists, never zero.
 
 ### The record
 
-The record began on 27 August and ended 2026 with 46 dated runs holding
-19,145 result files. At the time of the launch post it held 36 runs comprising
-14,582 files across 140 combinations of platform and runtime; the year closed
-ten runs and 4,563 files later, at 164 environment keys. The 31 December run
-alone carried 570 files across 95 environments, which is also the honest shape
-of the record: not every environment runs every week, partial runs are valid
-and recorded as such, and any count quoted here is a count of what was
+The record began on 27 August and ended 2026 with 46 dated runs holding more
+than 19,100 result files. At the time of the launch post it held 36 runs
+comprising 14,582 files across 140 combinations of platform and runtime; the
+year closed ten runs and more than 4,500 files later, at 164 environment keys.
+The 31 December run was still arriving at the turn of the year, carrying
+measurements from 98 environments when counted — which is also the honest
+shape of the record: not every environment runs every week, partial runs are
+valid and recorded as such, and any count quoted here is a count of what was
 measured.
 
 Each run is one dated directory under `runs/`, holding one YAML file per
@@ -154,7 +155,7 @@ The boundaries are part of the method and are repeated here in full.
   that environment, operation or library; it is never zero and never a
   failure to perform. Partial runs are valid data.
 - **The record is uneven.** 164 environment keys exist across the whole
-  record and 95 in the 31 December run; not every environment carries every
+  record and 98 in the 31 December run so far; not every environment carries every
   format or every operation, and the record reports that as it is rather than
   filling gaps.
 - **No named 2027 schedule.** There are no dated 2027 issues or milestones in
