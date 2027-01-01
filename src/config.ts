@@ -6,8 +6,11 @@ export const BASE = import.meta.env.BASE_URL;
 
 export const SITE = {
   name: 'Serialbench',
+  description: 'Cross-runtime serialization benchmarks — Ruby, Python, C; XML, JSON, YAML, TOML.',
   tagline: 'serialization benchmarks · measurement console',
   repoUrl: 'https://github.com/serialbench/serialbench',
+  orgUrl: 'https://github.com/serialbench',
+  logoPath: '/favicon.svg',
   footer: 'serialbench · automated weekly runs',
   disclaimer: 'microbenchmarks indicate, they do not decide',
 };

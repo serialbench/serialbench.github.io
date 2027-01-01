@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
-import { BASE } from '../config';
+import { BASE, SITE } from '../config';
+import { blogPostJsonLd } from '../lib/structured-data';
 
 interface Props {
   frontmatter: {
@@ -19,9 +20,28 @@ const dateStr =
       ? String(frontmatter.date).slice(0, 10)
       : '';
 const authors = Array.isArray(frontmatter.authors) ? frontmatter.authors.join(', ') : '';
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = blogPostJsonLd({
+  title: frontmatter.title,
+  description: frontmatter.description,
+  date: dateStr,
+  authors: frontmatter.authors,
+  canonicalUrl: canonical,
+  siteUrl: new URL('/', Astro.site).href,
+  orgUrl: SITE.orgUrl,
+  logoUrl: new URL(SITE.logoPath, Astro.site).href,
+  blogUrl: new URL(`${BASE}blog/`, Astro.site).href,
+  siteName: SITE.name,
+});
 ---
 
-<Layout title={`${frontmatter.title} — Serialbench`} description={frontmatter.description}>
+<Layout
+  title={`${frontmatter.title} — Serialbench`}
+  description={frontmatter.description}
+  type="article"
+  jsonLd={jsonLd}
+>
   <article class="max-w-3xl">
     <div class="mb-8">
       <a
