@@ -7,16 +7,33 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import SiteSearch from '../components/SiteSearch.astro';
 import { SITE, NAV, BASE } from '../config';
+import { serializeJsonLd, websiteJsonLd, type JsonLdObject } from '../lib/structured-data';
 
 interface Props {
   title: string;
   description?: string;
+  type?: 'website' | 'article';
+  jsonLd?: JsonLdObject[];
 }
 
-const { title, description = 'Cross-runtime serialization benchmarks — Ruby, Python, C; XML, JSON, YAML, TOML.' } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  type = 'website',
+  jsonLd = [],
+} = Astro.props;
 
 const isActive = (href: string) =>
   href === BASE ? Astro.url.pathname === href : Astro.url.pathname.startsWith(href);
+
+const is404 = Astro.url.pathname.replace(/\/$/, '') === '/404';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+const ogImage = new URL(SITE.logoPath, Astro.site).href;
+const jsonLdBlocks = [
+  websiteJsonLd({ siteUrl, name: SITE.name, description: SITE.description }),
+  ...jsonLd,
+];
 
 const year = new Date().getFullYear();
 ---
@@ -28,6 +45,16 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!is404 && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!is404 && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
     <link
       rel="alternate"
@@ -36,6 +63,7 @@ const year = new Date().getFullYear();
       href={new URL('rss.xml', Astro.site)}
     />
     <link rel="sitemap" href={`${BASE}sitemap-index.xml`} />
+    {jsonLdBlocks.map((block) => <script type="application/ld+json" set:html={serializeJsonLd(block)} />)}
     <script is:inline>
       const stored = localStorage.getItem('serialbench-theme');
       const theme = stored ?? 'dark';
