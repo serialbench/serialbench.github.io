@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatRatio, sotaBoard, sotaSummary } from '../sota';
+import { formatRatio, leadBoard, leadSummary } from '../leadboard';
 import type { Payload } from '../dashboard';
 
 function metric(ips: number) {
@@ -57,9 +57,9 @@ const payload: Payload = {
   metadata: { generated_at: '2026-12-26T00:00:00Z' },
 };
 
-describe('sotaBoard', () => {
+describe('leadBoard', () => {
   it('computes the per-environment ratio and takes the median across environments', () => {
-    const rows = sotaBoard(payload);
+    const rows = leadBoard(payload);
     const parse = rows.find((r) => r.format === 'xml' && r.op === 'parsing')!;
     const small = parse.cells.find((c) => c.size === 'small')!;
     // ubuntu 150/300 = 0.5, macos 100/400 = 0.25 → sorted [0.25, 0.5], upper median 0.5
@@ -78,7 +78,7 @@ describe('sotaBoard', () => {
   });
 
   it('skips memory and cells without a competitor', () => {
-    const rows = sotaBoard(payload);
+    const rows = leadBoard(payload);
     expect(rows.find((r) => r.op === 'memory')).toBeUndefined();
     // generation has small only
     const gen = rows.find((r) => r.format === 'xml' && r.op === 'generation')!;
@@ -87,8 +87,8 @@ describe('sotaBoard', () => {
   });
 
   it('summarises lead vs total cells', () => {
-    const rows = sotaBoard(payload);
-    expect(sotaSummary(rows)).toEqual({ lead: 1, total: 3 });
+    const rows = leadBoard(payload);
+    expect(leadSummary(rows)).toEqual({ lead: 1, total: 3 });
   });
 
   it('formats ratios', () => {

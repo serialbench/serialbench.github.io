@@ -6,7 +6,7 @@ export const TRIS_PREFIX = /^(leptris|yeptris|teptris)/;
 
 const SIZE_ORDER = ['small', 'medium', 'large'] as const;
 
-export interface SotaCell {
+export interface LeadCell {
   size: string;
   /** median over environments of best-tris ips / best-competitor ips */
   ratio: number;
@@ -19,20 +19,20 @@ export interface SotaCell {
   lead: boolean;
 }
 
-export interface SotaRow {
+export interface LeadRow {
   format: string;
   op: string;
-  cells: SotaCell[];
+  cells: LeadCell[];
   leadCells: number;
   totalCells: number;
 }
 
-export interface SotaSummary {
+export interface LeadSummary {
   lead: number;
   total: number;
 }
 
-function ratioForSize(byFormat: Record<string, Record<string, PerfMetric>>): SotaCell | null {
+function ratioForSize(byFormat: Record<string, Record<string, PerfMetric>>): LeadCell | null {
   const envKeys = new Set<string>();
   for (const byEnv of Object.values(byFormat)) Object.keys(byEnv).forEach((k) => envKeys.add(k));
 
@@ -79,13 +79,13 @@ function ratioForSize(byFormat: Record<string, Record<string, PerfMetric>>): Sot
  * environment's tris row against another environment's competitor row would
  * inflate the ratio.
  */
-export function sotaBoard(payload: Payload): SotaRow[] {
-  const rows: SotaRow[] = [];
+export function leadBoard(payload: Payload): LeadRow[] {
+  const rows: LeadRow[] = [];
   for (const format of availableFormats(payload)) {
     for (const op of OPERATIONS) {
       const bySize = payload.combined_results[op];
       if (!bySize) continue;
-      const cells: SotaCell[] = [];
+      const cells: LeadCell[] = [];
       for (const size of SIZE_ORDER) {
         const byFormat = bySize[size]?.[format] as Record<string, Record<string, PerfMetric>> | undefined;
         if (!byFormat) continue;
@@ -105,7 +105,7 @@ export function sotaBoard(payload: Payload): SotaRow[] {
   return rows;
 }
 
-export function sotaSummary(rows: SotaRow[]): SotaSummary {
+export function leadSummary(rows: LeadRow[]): LeadSummary {
   return {
     lead: rows.reduce((n, r) => n + r.leadCells, 0),
     total: rows.reduce((n, r) => n + r.totalCells, 0),

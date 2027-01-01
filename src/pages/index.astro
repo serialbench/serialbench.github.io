@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import DashboardConsole from '../components/DashboardConsole.vue';
 import AvailabilityMatrix from '../components/AvailabilityMatrix.astro';
 import FeaturesTable from '../components/FeaturesTable.astro';
-import SotaBoard from '../components/SotaBoard.astro';
+import LeadBoard from '../components/LeadBoard.astro';
 import { loadBenchmarks } from '../lib/data/loader';
 
 const store = loadBenchmarks();
@@ -27,7 +27,7 @@ const runDate = payload.metadata.generated_at.slice(0, 10);
 
   <DashboardConsole client:load payload={payload} />
 
-  <SotaBoard payload={payload} />
+  <LeadBoard payload={payload} />
 
   <AvailabilityMatrix payload={payload} />
 

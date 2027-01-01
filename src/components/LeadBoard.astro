@@ -1,21 +1,21 @@
 ---
 import type { Operation, Payload } from '../lib/dashboard';
 import { OPERATION_LABELS } from '../lib/dashboard';
-import { formatRatio, sotaBoard, sotaSummary } from '../lib/sota';
+import { formatRatio, leadBoard, leadSummary } from '../lib/leadboard';
 
 interface Props {
   payload: Payload;
 }
 
 const { payload } = Astro.props;
-const rows = sotaBoard(payload);
-const summary = sotaSummary(rows);
+const rows = leadBoard(payload);
+const summary = leadSummary(rows);
 const sizes = ['small', 'medium', 'large'];
 ---
 
-<section aria-label="SOTA board" class="mt-12">
+<section aria-label="Lead board" class="mt-12">
   <div class="mb-3">
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">SOTA board — the tris engines against the best rival</p>
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkmute">Lead board — the tris engines against the best rival</p>
     <p class="font-mono text-[11px] text-inkmute mt-1">
       Best tris adapter (leptris / yeptris / teptris) ÷ best rival, per environment, medianed across environments.
       Lead in <span class="text-phosphor">{summary.lead}</span> of {summary.total} format × operation × size cells. Hover a cell for the adapters.
